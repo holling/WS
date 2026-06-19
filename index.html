@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Meridian — Wealth iOS prototype" subtitle="Meridian — HNW wealth app, iOS, dark monochrome" viewport="460x920" -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian — Wealth</title>
+  <link rel="stylesheet" href="app.css?v=14" />
+  <style>
+    html, body { height: 100%; background: #1c1c1c; }
+    #root {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="vendor/react.development.js"></script>
+  <script src="vendor/react-dom.development.js"></script>
+  <script src="vendor/babel.min.js"></script>
+
+  <!-- Foundation -->
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="utils.jsx"></script>
+  <script type="text/babel" src="Chart.jsx"></script>
+
+  <!-- Screens -->
+  <script type="text/babel" src="screens/Home.jsx"></script>
+  <script type="text/babel" src="screens/Account.jsx"></script>
+  <script type="text/babel" src="screens/Ticker.jsx"></script>
+  <script type="text/babel" src="screens/Move.jsx"></script>
+  <script type="text/babel" src="screens/Activity.jsx"></script>
+  <script type="text/babel" src="screens/Notifications.jsx"></script>
+  <script type="text/babel" src="screens/Documents.jsx"></script>
+  <script type="text/babel" src="screens/Profile.jsx"></script>
+  <script type="text/babel" src="Trade.jsx"></script>
+
+  <!-- App shell (loads last) -->
+  <script type="text/babel" src="App.jsx"></script>
+
+  <script type="text/babel">
+    // Wait for App.jsx to register on window, then mount.
+    function mount() {
+      if (!window.App) return requestAnimationFrame(mount);
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    }
+    mount();
+  </script>
+</body>
+</html>
